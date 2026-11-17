@@ -87,7 +87,7 @@
     </div>
     <form id="form">
         <input type="text" placeholder="Имя" id="username">
-        <input type="text" pattern="@" placeholder="Email" id="mail">
+        <input type="text" pattern=".*@.*" placeholder="Email" id="mail">
         <input type="number" placeholder="Количество товара" id="count">
         <button type="submit" id="order">Оформить</button>
     </form>
@@ -110,8 +110,12 @@
             let data = {name: name,
                 mail: mail,
                 count: count};
-            tg.sendData(JSON.stringify(data));
-            tg.close();
+            if(name.length > 15){
+                alert("Имя долно быть не больше 15 символов!");
+            } else {
+                tg.sendData(JSON.stringify(data));
+                tg.close();
+            }
 
 
 
