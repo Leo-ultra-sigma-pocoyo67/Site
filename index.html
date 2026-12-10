@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script src="https://telegram.org"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Точки — игра на реакцию</title>
@@ -319,6 +320,27 @@ ol.board li span { float: right; font-weight: 800; }
     if (st.lives <= 0) gameOver();
   }
 
+  const tg = window.Telegram.WebApp;
+  tg.ready;
+
+  function sendScoreToBot(finalScore) {
+    const BOT_SERVER_URL = "https://leo-ultra-sigma-pocoyo67.github.io/Site/?";
+
+    fetch(BOT_SERVER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        score: finalScore,
+        initData: tg.initData
+      })
+    })
+    .then(res => res.json())
+    .then(data => console.log("Очки отправлены:", data))
+    .catch(err => console.error("Ошибка отправки:", err));
+  }
+
   function gameOver() {
     st.running = false;
     clearTimeout(st.spawnTimer);
@@ -345,7 +367,7 @@ ol.board li span { float: right; font-weight: 800; }
     };
     setTimeout(() => { overlay.hidden = false; input.focus(); }, 500);
   }
-
+  sendScoreToBot(scores)
   showStart();
 })();
 </script>
